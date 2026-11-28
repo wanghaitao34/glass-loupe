@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Glass Loupe · Help 使用说明</title>
+<style>
+  :root { --bg:#fff; --text:#1d1d22; --muted:#6c6f7b; --line:#e3e4ea; --accent:#3b6cf6; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1f1f23; --text:#ececf1; --muted:#9a9cab; --line:#3a3a42; --accent:#6d8fff; color-scheme: dark; } }
+  body { margin:0 auto; padding:20px 16px 40px; background:var(--bg); color:var(--text); font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; max-width:720px; }
+  h1 { font-size:20px; } h2 { font-size:15px; margin-top:24px; } li { margin:4px 0; } .m, small { color:var(--muted); }
+  a { color:var(--accent); }
+  nav { display:flex; gap:12px; margin-bottom:8px; }
+  section + section { border-top:1px solid var(--line); margin-top:32px; padding-top:8px; }
+  .contact { border:1px solid var(--line); border-radius:10px; padding:10px 14px; }
+</style>
+</head>
+<body>
+<nav><a href="#en">English</a><a href="#zh">简体中文</a><a href="privacy.html">Privacy · 隐私政策</a></nav>
+
+<section id="en" lang="en">
+<h1>Glass Loupe · Help</h1>
+<p>Glass Loupe adds a glass magnifier to screenshots on your PowerPoint slides and moves it smoothly between slides with the Morph transition.</p>
+<h2>Basic use</h2>
+<ol>
+  <li>Put a screenshot (picture) on a slide, select that slide, and click <b>Home → Glass Loupe</b>.</li>
+  <li>In the pane's preview, drag the loupe onto the area you want to highlight. Ctrl + wheel (Mac: ⌘ + scroll or pinch) changes its size; Alt + wheel (Mac: ⌥ + scroll) changes the zoom.</li>
+  <li>Pick the shape (circle or rounded rectangle), background brightness and glass style, then click <b>Apply to slide</b>.</li>
+</ol>
+<h2>Smooth movement (keyframes)</h2>
+<ol>
+  <li>On a slide that already has a loupe, drag the loupe in the preview to its next position.</li>
+  <li>Click <b>Add next keyframe</b>: a new slide is inserted after the current one with the loupe at the new position and the Morph transition set.</li>
+  <li>Repeat to build a path. In Slide Show, each click glides the loupe and its magnified content to the next spot.</li>
+  <li><b>Grow in</b> / <b>Shrink out</b> insert a slide before / after with a tiny loupe, so the loupe pops in or shrinks away.</li>
+  <li>Turn on <b>Auto-advance</b> to move to the next keyframe automatically after the given number of seconds.</li>
+</ol>
+<h2>Tips</h2>
+<ul>
+  <li>The loupe is made of pictures and shapes whose names start with <code>!!GlassLoupe</code>. Don't rename them: Morph pairs them by name.</li>
+  <li>Moved the loupe by hand in PowerPoint? Select the slide, click ↻ at the top right of the pane, then click <b>Apply to slide</b> to re-align the magnified content.</li>
+  <li>The magnified content comes from the original picture, so higher-resolution screenshots look sharper.</li>
+  <li>Requires PowerPoint that supports PowerPointApi 1.5 or later (Microsoft 365 on Windows, Mac or the web).</li>
+  <li>To remove the add-in: <b>Home → Add-ins → My Add-ins</b>, then remove Glass Loupe.</li>
+</ul>
+<h2>Support</h2>
+<p class="contact">Questions, bugs or ideas: <a href="https://github.com/wanghaitao34/glass-loupe/issues">open an issue on GitHub</a>.</p>
+</section>
+
+<section id="zh" lang="zh-CN">
+<h1>玻璃放大镜 · 使用说明</h1>
+<p>玻璃放大镜为 PowerPoint 幻灯片里的截图加上玻璃放大镜，并用「平滑」切换让放大镜在页面之间平滑移动。</p>
+<h2>基本用法</h2>
+<ol>
+  <li>在幻灯片里放一张截图（图片），选中这页，点「开始」→「玻璃放大镜」。</li>
+  <li>在面板预览里拖动放大镜到要强调的位置；Ctrl + 滚轮（Mac：⌘ + 滚轮或双指捏合）调大小，Alt + 滚轮（Mac：⌥ + 滚轮）调放大倍数；不按修饰键时滚轮正常滚动面板。</li>
+  <li>选形状（圆形 / 圆角矩形、圆角大小）、背景亮度、玻璃质感，点「应用到当前页」。</li>
+</ol>
+<h2>平滑移动（关键帧）</h2>
+<ol>
+  <li>在已应用的页面上，把预览里的放大镜拖到下一个位置。</li>
+  <li>点「插入下一关键帧」：会在后面插入一页，放大镜在新位置，并自动设置「平滑」切换。</li>
+  <li>重复以上两步即可做出连续移动；放映时每次翻页，放大镜与其中的放大内容一起平滑滑动。</li>
+  <li>「出现动画」/「消失动画」会在前 / 后插入放大镜缩到很小的页面，实现弹出与收起。</li>
+  <li>勾选「自动播放」后，关键帧页会在停留指定秒数后自动进入下一页。</li>
+</ol>
+<h2>小贴士</h2>
+<ul>
+  <li>放大镜由名称以 <code>!!GlassLoupe</code> 开头的图片和形状组成，请勿改名，平滑切换靠名称配对。</li>
+  <li>在 PowerPoint 里手动拖动了放大镜？选中该页后点面板右上角 ↻，再点「应用到当前页」即可重新对齐放大内容。</li>
+  <li>放大内容来自原图，原图分辨率越高，放大后越清晰。</li>
+  <li>需要支持 PowerPointApi 1.5 以上的 PowerPoint（Windows、Mac 或网页版 Microsoft 365）。</li>
+  <li>卸载：「开始」→「加载项」→「我的加载项」里移除「玻璃放大镜」。</li>
+</ul>
+<h2>支持与反馈</h2>
+<p class="contact">遇到问题或有建议：<a href="https://github.com/wanghaitao34/glass-loupe/issues">在 GitHub 提交 Issue</a>。</p>
+</section>
+</body>
+</html>

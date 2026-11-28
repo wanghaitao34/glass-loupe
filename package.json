@@ -1,0 +1,16 @@
+{
+  "name": "glass-loupe-powerpoint",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PowerPoint for 加载项：玻璃放大镜 + 平滑切换",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node test/engine.test.mjs",
+    "sample": "python3 test/make_sample.py && node test/build-demo-deck.mjs"
+  },
+  "devDependencies": {
+    "@xmldom/xmldom": "^0.9.12",
+    "jszip": "^3.10.2"
+  }
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>玻璃放大镜</title>
+    <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+    <script src="vendor/jszip.min.js"></script>
+    <link rel="stylesheet" href="taskpane.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <img src="assets/icon-32.png" alt="" width="20" height="20" />
+        <span data-i18n="title">玻璃放大镜</span>
+      </div>
+      <button id="reload" class="icon-btn" title="重新读取当前幻灯片" data-i18n-title="reload">↻</button>
+    </header>
+
+    <div id="status" class="status" data-i18n="connecting">正在连接 PowerPoint…</div>
+
+    <section class="preview">
+      <div class="canvas-host"><canvas id="preview" tabindex="0" aria-label="放大镜位置预览" data-i18n-aria="canvasLabel"></canvas></div>
+      <p class="hint" id="hint" data-i18n="hint">拖动放置放大镜 · Ctrl / ⌘ + 滚轮调大小 · Alt / ⌥ + 滚轮调倍数 · 方向键微调</p>
+    </section>
+
+    <main id="controls" class="controls" inert>
+      <section class="group">
+        <div class="row" id="sourceRow" hidden>
+          <label for="source" data-i18n="source">放大对象</label>
+          <select id="source"></select>
+        </div>
+        <div class="row">
+          <label data-i18n="shape">形状</label>
+          <div class="seg" id="shape">
+            <button data-v="circle" type="button" data-i18n="circle">圆形</button>
+            <button data-v="roundRect" type="button" data-i18n="roundRect">圆角矩形</button>
+          </div>
+        </div>
+        <div class="slider" data-only="circle">
+          <label for="size" data-i18n="size">直径</label><input id="size" type="range" min="8" max="110" step="1" /><output for="size"></output>
+        </div>
+        <div class="slider" data-only="roundRect">
+          <label for="width" data-i18n="width">宽度</label><input id="width" type="range" min="8" max="100" step="1" /><output for="width"></output>
+        </div>
+        <div class="slider" data-only="roundRect">
+          <label for="height" data-i18n="height">高度</label><input id="height" type="range" min="8" max="100" step="1" /><output for="height"></output>
+        </div>
+        <div class="slider" data-only="roundRect">
+          <label for="radius" data-i18n="radius">圆角</label><input id="radius" type="range" min="0" max="50" step="1" /><output for="radius"></output>
+        </div>
+        <div class="slider">
+          <label for="zoom" data-i18n="zoom">放大倍数</label><input id="zoom" type="range" min="1.1" max="4" step="0.05" /><output for="zoom"></output>
+        </div>
+      </section>
+
+      <section class="group">
+        <h3 data-i18n="background">背景</h3>
+        <div class="slider">
+          <label for="brightness" data-i18n="brightness">亮度</label><input id="brightness" type="range" min="-100" max="100" step="1" class="bipolar" /><output for="brightness"></output>
+        </div>
+        <div class="row">
+          <label data-i18n="dimScope">作用范围</label>
+          <div class="seg" id="dimScope">
+            <button data-v="picture" type="button" data-i18n="scopePicture">仅图片</button>
+            <button data-v="slide" type="button" data-i18n="scopeSlide">整页</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="group">
+        <h3 data-i18n="glass">玻璃质感</h3>
+        <div class="chips" id="presets">
+          <button data-preset="clear" type="button" aria-pressed="false" data-i18n="presetClear">清透</button>
+          <button data-preset="frost" type="button" aria-pressed="false" data-i18n="presetFrost">磨砂</button>
+        </div>
+        <div class="slider"><label for="edge" data-i18n="edge">边缘光</label><input id="edge" type="range" min="0" max="100" step="1" /><output for="edge"></output></div>
+        <div class="slider"><label for="shine" data-i18n="shine">高光</label><input id="shine" type="range" min="0" max="100" step="1" /><output for="shine"></output></div>
+        <div class="slider"><label for="prism" data-i18n="prism">色散</label><input id="prism" type="range" min="0" max="100" step="1" /><output for="prism"></output></div>
+        <div class="slider"><label for="rim" data-i18n="rim">轮廓</label><input id="rim" type="range" min="0" max="100" step="1" /><output for="rim"></output></div>
+        <div class="slider"><label for="shadow" data-i18n="shadow">阴影</label><input id="shadow" type="range" min="0" max="100" step="1" /><output for="shadow"></output></div>
+      </section>
+
+      <section class="group">
+        <h3 data-i18n="morph">平滑切换</h3>
+        <div class="slider">
+          <label for="duration" data-i18n="duration">时长</label><input id="duration" type="range" min="0.3" max="3" step="0.1" /><output for="duration"></output>
+        </div>
+        <label class="check"><input type="checkbox" id="morphOnApply" /> <span data-i18n="morphOnApply">「应用」时本页也设为平滑切换</span></label>
+        <label class="check">
+          <input type="checkbox" id="autoAdvance" /> <span data-i18n="autoAdvanceA">自动播放：停留</span>
+          <input type="number" id="advanceSec" min="0" max="60" step="0.5" value="1.5" /> <span data-i18n="autoAdvanceB">秒后进入下一页</span>
+        </label>
+      </section>
+    </main>
+
+    <footer class="actions">
+      <button id="apply" class="primary" type="button" disabled data-i18n="apply">应用到当前页</button>
+      <button id="keyframe" class="accent" type="button" disabled data-i18n="keyframe">＋ 插入下一关键帧（平滑移动）</button>
+      <div class="row3">
+        <button id="intro" type="button" disabled data-i18n="intro" data-i18n-title="introTip" title="在本页前插入一个放大镜缩小的页面，平滑放大出现">出现动画</button>
+        <button id="outro" type="button" disabled data-i18n="outro" data-i18n-title="outroTip" title="在本页后插入一个放大镜缩小的页面，平滑缩小消失">消失动画</button>
+        <button id="remove" class="danger" type="button" disabled data-i18n="remove">移除</button>
+      </div>
+    </footer>
+
+    <div id="busy" class="busy" hidden><div class="spinner"></div><span id="busyText">正在写入幻灯片…</span></div>
+
+    <script type="module" src="taskpane.js"></script>
+  </body>
+</html>

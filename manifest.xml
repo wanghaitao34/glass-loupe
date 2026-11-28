@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+           xsi:type="TaskPaneApp">
+  <Id>4D652275-1ED7-4538-8631-270D9AD6D03D</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Glass Loupe</ProviderName>
+  <DefaultLocale>zh-CN</DefaultLocale>
+  <DisplayName DefaultValue="玻璃放大镜">
+    <Override Locale="en-US" Value="Glass Loupe"/>
+  </DisplayName>
+  <Description DefaultValue="为截图插入玻璃放大镜（圆形 / 圆角矩形），调节背景亮度，并用平滑切换让放大镜平滑移动。">
+    <Override Locale="en-US" Value="Add a glass loupe to screenshots, dim the background, and glide it between keyframes with Morph."/>
+  </Description>
+  <IconUrl DefaultValue="https://localhost:3077/assets/icon-64.png"/>
+  <HighResolutionIconUrl DefaultValue="https://localhost:3077/assets/icon-128.png"/>
+  <SupportUrl DefaultValue="https://localhost:3077/help.html"/>
+  <AppDomains>
+    <AppDomain>https://localhost:3077</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Presentation"/>
+  </Hosts>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://localhost:3077/taskpane.html"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Presentation">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="GL.GetStarted.Title"/>
+            <Description resid="GL.GetStarted.Desc"/>
+            <LearnMoreUrl resid="GL.Help.Url"/>
+          </GetStarted>
+          <FunctionFile resid="GL.Commands.Url"/>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="GL.Group">
+                <Label resid="GL.Group.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="GL.Icon.16"/>
+                  <bt:Image size="32" resid="GL.Icon.32"/>
+                  <bt:Image size="80" resid="GL.Icon.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="GL.ShowPane">
+                  <Label resid="GL.Button.Label"/>
+                  <Supertip>
+                    <Title resid="GL.Button.Label"/>
+                    <Description resid="GL.Button.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="GL.Icon.16"/>
+                    <bt:Image size="32" resid="GL.Icon.32"/>
+                    <bt:Image size="80" resid="GL.Icon.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>GlassLoupePane</TaskpaneId>
+                    <SourceLocation resid="GL.Taskpane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="GL.Icon.16" DefaultValue="https://localhost:3077/assets/icon-16.png"/>
+        <bt:Image id="GL.Icon.32" DefaultValue="https://localhost:3077/assets/icon-32.png"/>
+        <bt:Image id="GL.Icon.80" DefaultValue="https://localhost:3077/assets/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="GL.Commands.Url" DefaultValue="https://localhost:3077/commands.html"/>
+        <bt:Url id="GL.Taskpane.Url" DefaultValue="https://localhost:3077/taskpane.html"/>
+        <bt:Url id="GL.Help.Url" DefaultValue="https://localhost:3077/help.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="GL.GetStarted.Title" DefaultValue="玻璃放大镜已就绪"/>
+        <bt:String id="GL.Group.Label" DefaultValue="玻璃放大镜"/>
+        <bt:String id="GL.Button.Label" DefaultValue="玻璃放大镜"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="GL.GetStarted.Desc" DefaultValue="在「开始」选项卡点击「玻璃放大镜」，为截图添加放大镜与平滑切换。"/>
+        <bt:String id="GL.Button.Tip" DefaultValue="打开玻璃放大镜面板：插入圆形 / 圆角矩形玻璃放大镜、调节背景亮度、添加平滑移动的关键帧。"/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

@@ -1,0 +1,106 @@
+<!doctype html>
+<!-- Store screenshot layout (1366 x 768). Serve the repo root and open store/shots/compose.html?lang=en|zh -->
+<html>
+<head>
+<meta charset="UTF-8" />
+<style>
+  html, body { margin: 0; width: 1366px; height: 768px; overflow: hidden; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+    background: radial-gradient(1200px 700px at 20% 0%, #e9efff 0%, #f6f7fb 55%, #eef0f6 100%);
+    color: #1d1d22; position: relative;
+  }
+  .head { position: absolute; left: 56px; top: 44px; width: 860px; }
+  .head h1 { margin: 0; font-size: 34px; letter-spacing: -0.01em; }
+  .head p { margin: 10px 0 0; font-size: 17px; color: #555a68; line-height: 1.5; }
+  .slide {
+    position: absolute; left: 56px; top: 196px; width: 860px; height: 484px;
+    border-radius: 14px; overflow: hidden; background: #fff;
+    box-shadow: 0 24px 60px rgba(30, 40, 90, .18), 0 2px 6px rgba(30, 40, 90, .08);
+  }
+  .slide iframe { position: absolute; border: 0; left: -15px; width: 890px; height: 1400px; }
+  .pane {
+    position: absolute; right: 56px; top: 44px; width: 360px; height: 680px;
+    border-radius: 14px; overflow: hidden; background: #f6f6f8;
+    box-shadow: 0 24px 60px rgba(30, 40, 90, .18), 0 2px 6px rgba(30, 40, 90, .08);
+  }
+  .pane iframe { border: 0; width: 360px; height: 680px; }
+</style>
+</head>
+<body>
+  <div class="head"><h1 id="h1"></h1><p id="sub"></p></div>
+  <div class="slide"><iframe id="big"></iframe></div>
+  <div class="pane"><iframe id="pane"></iframe></div>
+<script>
+  const lang = new URLSearchParams(location.search).get("lang") === "zh" ? "zh" : "en";
+  const T = {
+    en: {
+      h1: "A glass loupe for your screenshots",
+      sub: "Magnify any part of a picture, dim the background, then glide the loupe from slide to slide with Morph.",
+      status: "Slide 2 · Loupe 1.60× · Morph 1.0s",
+    },
+    zh: {
+      h1: "给截图加上玻璃放大镜",
+      sub: "放大截图的任意部分、压暗背景，再用平滑切换让放大镜在页面之间顺滑移动。",
+      status: "第 2 页 · 已有放大镜 1.60× · 平滑切换 1.0s",
+    },
+  }[lang];
+  document.getElementById("h1").textContent = T.h1;
+  document.getElementById("sub").textContent = T.sub;
+  // office.js navigates a framed pane away, so load the pane without it (it then runs its
+  // browser-preview mode on the bundled demo deck) and pick the language up front.
+  const big = document.getElementById("big");
+  const pane = document.getElementById("pane");
+  fetch("../../src/taskpane.html")
+    .then((r) => r.text())
+    .then((html) => {
+      html = html
+        .replace(/<script src="https:\/\/appsforoffice[^>]*><\/script>/, "")
+        .replace("<head>", `<head><base href="${new URL("../../src/", location.href)}">`)
+        .replace('<script type="module" src="taskpane.js">',
+          `<script type="module">import { setLanguage } from "./i18n.js"; setLanguage("${lang}");<\/script><script type="module" src="taskpane.js">`);
+      big.srcdoc = html;
+      pane.srcdoc = html;
+    });
+
+  function drag(doc, from, to) {
+    const c = doc.getElementById("preview");
+    c.setPointerCapture = () => {}; // synthetic pointers can't be captured
+    const r = c.getBoundingClientRect();
+    const pt = ([fx, fy]) => ({ clientX: r.left + fx * r.width, clientY: r.top + fy * r.height });
+    const W = doc.defaultView;
+    const ev = (type, p) => c.dispatchEvent(new W.PointerEvent(type, { bubbles: true, pointerId: 1, isPrimary: true, button: 0, buttons: type === "pointerup" ? 0 : 1, ...p }));
+    ev("pointerdown", pt(from));
+    for (let i = 1; i <= 10; i++) ev("pointermove", pt([from[0] + (to[0] - from[0]) * i / 10, from[1] + (to[1] - from[1]) * i / 10]));
+    ev("pointerup", pt(to));
+  }
+
+  // Once the demo deck has loaded, tidy the panes for the screenshot.
+  function ready(frame) {
+    const d = frame.contentDocument;
+    return d && d.querySelector("#controls") && !d.querySelector("#controls").inert;
+  }
+  const timer = setInterval(() => {
+    if (!ready(big) || !ready(pane)) return;
+    clearInterval(timer);
+    // Big frame: show only the slide preview.
+    const bd = big.contentDocument;
+    const host = bd.querySelector(".canvas-host");
+    big.style.top = -(host.getBoundingClientRect().top + 1) + "px";
+    host.style.borderRadius = "0";
+    host.style.border = "0";
+    // Pane frame: look like it does inside PowerPoint.
+    const pd = pane.contentDocument;
+    const st = pd.getElementById("status");
+    st.textContent = T.status;
+    st.className = "status ok";
+    for (const id of ["apply", "keyframe", "intro", "outro", "remove"]) pd.getElementById(id).disabled = false;
+    // Drag the loupe (same relative move in both previews) onto the headline number.
+    setTimeout(() => {
+      for (const d of [bd, pd]) drag(d, [0.5, 0.48], [0.34, 0.33]);
+      document.body.dataset.ready = "1";
+    }, 600);
+  }, 100);
+</script>
+</body>
+</html>
