@@ -8,7 +8,7 @@
            xsi:type="TaskPaneApp">
   <Id>DFD37C41-1679-4C68-A9D6-C37472A3DFC4</Id>
   <Version>1.0.0.0</Version>
-  <ProviderName>Glass Loupe</ProviderName>
+  <ProviderName>Haitao Wang</ProviderName>
   <DefaultLocale>en-US</DefaultLocale>
   <DisplayName DefaultValue="Glass Loupe">
     <Override Locale="zh-CN" Value="玻璃放大镜"/>
